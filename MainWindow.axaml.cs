@@ -11,7 +11,21 @@ public partial class MainWindow : Window
     private Turnier? _turnier;
     private List<KlassenEintrag> _eintraege = [];
 
-    public MainWindow() => InitializeComponent();
+    public MainWindow()
+    {
+        InitializeComponent();
+        Opened += (_, _) => AnBildschirmAnpassen();
+    }
+
+    /// <summary>Maximiert das Fenster, wenn es sonst über den Bildschirm oder unter die Taskleiste ragt.</summary>
+    private void AnBildschirmAnpassen()
+    {
+        if ((Screens.ScreenFromWindow(this) ?? Screens.Primary) is not { } bildschirm) return;
+        var platz = bildschirm.WorkingArea.Size.ToSize(bildschirm.Scaling);
+        var fenster = FrameSize ?? ClientSize;
+        if (fenster.Width > platz.Width || fenster.Height > platz.Height)
+            WindowState = WindowState.Maximized;
+    }
 
     private async void OeffnenGeklickt(object? sender, RoutedEventArgs e)
     {

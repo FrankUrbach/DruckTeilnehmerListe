@@ -1,6 +1,6 @@
 name: Windows-Starttest
 
-# Startet die Exe aus dem neuesten Release unter Windows und prüft, ob das Fenster erscheint.
+# Startet die Exe aus dem Release unter Windows und prüft, ob Fenster und Druckknopf sichtbar sind.
 on:
   release:
     types: [published]
@@ -18,8 +18,10 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
         run: |
-          gh release download --repo $env:GITHUB_REPOSITORY --pattern Teilnehmerliste-Windows.exe
+          $tag = @($env:TAG | Where-Object { $_ })  # leer = neuestes Release
+          gh release download @tag --repo $env:GITHUB_REPOSITORY --pattern Teilnehmerliste-Windows.exe
           if ($LASTEXITCODE) { exit 1 }
           Get-FileHash Teilnehmerliste-Windows.exe | Format-List
       - name: Starten und Fenster prüfen
@@ -45,8 +47,18 @@ jobs:
           $b = [Drawing.Bitmap]::new($r.Width, $r.Height)
           [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size)
           $b.Save("$PWD\fenster.png")
+          Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+          $fenster = [Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
+          $name = [Windows.Automation.PropertyCondition]::new([Windows.Automation.AutomationElement]::NameProperty, "Drucken (PDF öffnen)")
+          $knopf = $fenster.FindFirst([Windows.Automation.TreeScope]::Descendants, $name)
+          if (-not $knopf) { throw "Druckknopf nicht gefunden" }
+          $k = $knopf.Current.BoundingRectangle
+          $platz = [Windows.Forms.Screen]::PrimaryScreen.WorkingArea
+          "Druckknopf: $k, freier Bildschirm: $platz"
+          if ($k.Bottom -gt $platz.Bottom -or $k.Right -gt $platz.Right) { throw "Druckknopf ist verdeckt" }
           Stop-Process $p
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: fenster
           path: fenster.png
