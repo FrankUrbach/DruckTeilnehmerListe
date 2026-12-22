@@ -91,6 +91,9 @@ public partial class MainWindow : Window
         var text = _eintraege.Count == 0
             ? "Die Datei enthält keine Einzelklassen."
             : $"{anzahl} von {_eintraege.Count} Klassen für den Druck ausgewählt.";
+        var warteliste = _eintraege.Sum(x => x.Klasse.AnzahlWarteliste);
+        var gesamtSpieler = _eintraege.Sum(x => x.Klasse.Teilnehmer.Count) - warteliste;
+        text += $"\t\tGesamtanzahl der Spieler: {gesamtSpieler}, Warteliste: {warteliste}";
         StatusText.Text = string.Join(Environment.NewLine, _turnier!.Hinweise.Prepend(text));
     }
 
