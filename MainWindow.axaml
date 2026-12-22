@@ -1,0 +1,74 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:Teilnehmerliste"
+        x:Class="Teilnehmerliste.MainWindow"
+        Title="Teilnehmerliste"
+        Width="1240" Height="760" MinWidth="820" MinHeight="480"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+    <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,12">
+      <Button x:Name="OeffnenKnopf" Content="XML-Datei auswählen …" Click="OeffnenGeklickt" />
+      <TextBlock x:Name="TurnierText" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center"
+                 FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="360,16,*">
+      <Grid RowDefinitions="Auto,*">
+        <CheckBox x:Name="AlleBox" Content="Alle Klassen drucken" IsEnabled="False" Margin="12,0,0,4"
+                  Click="AlleGeklickt" />
+        <Border Grid.Row="1" BorderBrush="#40808080" BorderThickness="1" CornerRadius="6">
+          <ListBox x:Name="KlassenListe" Background="Transparent" SelectionChanged="KlasseGewaehlt">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="t:KlassenEintrag">
+                <Grid ColumnDefinitions="Auto,*">
+                  <CheckBox IsChecked="{Binding Drucken}" VerticalAlignment="Center"
+                            AutomationProperties.Name="{Binding Klasse.Name}" />
+                  <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                    <TextBlock Text="{Binding Klasse.Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Klasse.BeginnText}" FontSize="12" Opacity="0.75" />
+                    <TextBlock Text="{Binding Klasse.AnzahlText}" FontSize="12" Opacity="0.75" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Border>
+      </Grid>
+
+      <Grid Grid.Column="2" RowDefinitions="Auto,Auto,*">
+        <TextBlock x:Name="KlassenTitel" FontWeight="SemiBold" Margin="12,6,0,10" Text="Teilnehmer" />
+        <Grid Grid.Row="1" ColumnDefinitions="3*,3*,50,3*,80" Margin="13,0,13,4">
+          <TextBlock Text="Name" FontSize="12" Opacity="0.75" />
+          <TextBlock Grid.Column="1" Text="Verein" FontSize="12" Opacity="0.75" />
+          <TextBlock Grid.Column="2" Text="TTR" FontSize="12" Opacity="0.75" />
+          <TextBlock Grid.Column="3" Text="Doppelpartner" FontSize="12" Opacity="0.75" />
+        </Grid>
+        <Border Grid.Row="2" BorderBrush="#40808080" BorderThickness="1" CornerRadius="6">
+          <ScrollViewer>
+            <ItemsControl x:Name="TeilnehmerListe" Margin="12,6">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="t:Teilnehmer">
+                  <Grid ColumnDefinitions="3*,3*,50,3*,80" Margin="0,4">
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="1" Text="{Binding Verein}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="2" Text="{Binding TtrText}" />
+                    <TextBlock Grid.Column="3" Text="{Binding Doppelpartner}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                    <TextBlock Grid.Column="4" Text="{Binding WartelisteText}" FontSize="12" Opacity="0.75" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+      <TextBlock x:Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0"
+                 Text="Bitte zuerst die XML-Datei mit den Turnierteilnehmern auswählen." />
+      <Button x:Name="DruckenKnopf" Grid.Column="1" Classes="accent" IsEnabled="False"
+              Content="Drucken (PDF öffnen)" Click="DruckenGeklickt" />
+    </Grid>
+  </Grid>
+</Window>
