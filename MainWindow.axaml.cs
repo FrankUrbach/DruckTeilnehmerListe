@@ -54,9 +54,16 @@ public partial class MainWindow : Window
         }
     }
 
-    public void Laden(Stream xml)
+    private async void ClickTtGeklickt(object? sender, RoutedEventArgs e)
     {
-        _turnier = Turnier.Laden(xml);
+        if (await new ClickTtFenster().ShowDialog<Turnier?>(this) is { } turnier) Anzeigen(turnier);
+    }
+
+    public void Laden(Stream xml) => Anzeigen(Turnier.Laden(xml));
+
+    public void Anzeigen(Turnier turnier)
+    {
+        _turnier = turnier;
         _eintraege = _turnier.Klassen.Select(k => new KlassenEintrag(k)).ToList();
         foreach (var eintrag in _eintraege)
             eintrag.PropertyChanged += (_, _) => AuswahlAnzeigen();

@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Teilnehmerliste.ClickTtFenster"
+        Title="Turnier von click-TT laden"
+        Width="560" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <StackPanel Margin="20" Spacing="12">
+    <TextBlock Text="Teilnehmer von click-TT holen" FontSize="16" FontWeight="SemiBold" />
+
+    <Grid ColumnDefinitions="24,*" RowDefinitions="Auto,Auto,Auto">
+      <TextBlock Text="1." />
+      <StackPanel Grid.Column="1" Spacing="6" Margin="0,0,0,12">
+        <TextBlock TextWrapping="Wrap" Text="click-TT im Browser öffnen und dort anmelden." />
+        <Button x:Name="BrowserKnopf" Content="click-TT im Browser öffnen" Click="BrowserGeklickt" />
+      </StackPanel>
+      <TextBlock Grid.Row="1" Text="2." />
+      <TextBlock Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Margin="0,0,0,12"
+                 Text="„Turniere“ → „Turniere und Turnierantrag“ → dein Turnier öffnen." />
+      <TextBlock Grid.Row="2" Text="3." />
+      <TextBlock Grid.Row="2" Grid.Column="1" TextWrapping="Wrap"
+                 Text="Mit der rechten Maustaste auf „Turnierteilnehmer (xml)“ klicken und die verlinkte Datei im Ordner „Downloads“ sichern." />
+    </Grid>
+
+    <Border BorderBrush="#40808080" BorderThickness="1" CornerRadius="6" Padding="12">
+      <StackPanel Spacing="6">
+        <TextBlock x:Name="FundText" TextWrapping="Wrap" />
+        <ProgressBar x:Name="WarteBalken" IsIndeterminate="True" />
+      </StackPanel>
+    </Border>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="Abbrechen" IsCancel="True" Click="AbbrechenGeklickt" />
+      <Button x:Name="LadenKnopf" Content="Teilnehmer laden" Classes="accent" IsDefault="True" IsEnabled="False"
+              Click="LadenGeklickt" />
+    </StackPanel>
+  </StackPanel>
+</Window>

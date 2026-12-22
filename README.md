@@ -6,7 +6,7 @@ Läuft ohne Installation auf Mac und Windows.
 ## Benutzung
 
 1. Programm aus dem neuesten [Release](../../releases/latest) herunterladen.
-2. XML-Datei auswählen.
+2. XML-Datei auswählen. Oder „Von click-TT laden …“: Das Programm öffnet click-TT im Browser und erkennt die Datei, sobald sie im Ordner „Downloads“ gesichert ist.
 3. Gewünschte Klassen anhaken und „Drucken (PDF öffnen)“ wählen.
 
 Die Liste enthält je Spieler Kästchen für „Da“ und „Bezahlt“, Name, Verein, TTR-Wert und ein Feld für den Doppelpartner.
@@ -25,7 +25,8 @@ Die Programme sind nicht signiert, deshalb erscheint beim ersten Start eine Warn
 
 ## Datenschutz
 
-Das Programm arbeitet offline. Jeder Druck legt ein PDF mit den Namen im temporären Ordner des Rechners ab.
+Das Programm selbst arbeitet offline; die Anmeldung bei click-TT findet nur im Browser statt.
+Von click-TT gesicherte Dateien bleiben im Ordner „Downloads“, bis sie dort gelöscht werden. Jeder Druck legt ein PDF mit den Namen im temporären Ordner des Rechners ab.
 Turnierdateien enthalten personenbezogene Daten und gehören nicht in dieses Repository.
 
 ## Selbst bauen

@@ -7,9 +7,10 @@
         WindowStartupLocation="CenterScreen">
   <Grid RowDefinitions="Auto,*,Auto" Margin="16">
 
-    <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,12">
+    <Grid ColumnDefinitions="Auto,Auto,*" Margin="0,0,0,12">
       <Button x:Name="OeffnenKnopf" Content="XML-Datei auswählen …" Click="OeffnenGeklickt" />
-      <TextBlock x:Name="TurnierText" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center"
+      <Button x:Name="ClickTtKnopf" Grid.Column="1" Margin="8,0,0,0" Content="Von click-TT laden …" Click="ClickTtGeklickt" />
+      <TextBlock x:Name="TurnierText" Grid.Column="2" Margin="16,0,0,0" VerticalAlignment="Center"
                  FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
     </Grid>
 
@@ -66,7 +67,7 @@
 
     <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
       <TextBlock x:Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0"
-                 Text="Bitte zuerst die XML-Datei mit den Turnierteilnehmern auswählen." />
+                 Text="Bitte die XML-Datei mit den Turnierteilnehmern auswählen oder von click-TT laden." />
       <Button x:Name="DruckenKnopf" Grid.Column="1" Classes="accent" IsEnabled="False"
               Content="Drucken (PDF öffnen)" Click="DruckenGeklickt" />
     </Grid>
