@@ -31,3 +31,7 @@ Turnierdateien enthalten personenbezogene Daten und gehören nicht in dieses Rep
 ## Selbst bauen
 
 Benötigt das .NET 10 SDK. `./pakete-bauen.sh` baut auf einem Mac alle Pakete in den Ordner `dist`.
+
+## Lizenz
+
+[MIT](LICENSE)
