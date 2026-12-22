@@ -1,0 +1,52 @@
+name: Windows-Starttest
+
+# Startet die Exe aus dem neuesten Release unter Windows und prüft, ob das Fenster erscheint.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  starttest:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Exe herunterladen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern Teilnehmerliste-Windows.exe
+          if ($LASTEXITCODE) { exit 1 }
+          Get-FileHash Teilnehmerliste-Windows.exe | Format-List
+      - name: Starten und Fenster prüfen
+        shell: pwsh
+        run: |
+          (Get-CimInstance Win32_OperatingSystem).Caption
+          # Ohne vorinstalliertes .NET, wie auf einem normalen Rechner
+          $env:DOTNET_ROOT = ""
+          $p = Start-Process .\Teilnehmerliste-Windows.exe -PassThru
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep 1
+            $p.Refresh()
+            if ($p.HasExited) { throw "Programm beendet, Code $($p.ExitCode)" }
+            if ($p.MainWindowTitle -eq "Teilnehmerliste") { break }
+          }
+          if ($p.MainWindowTitle -ne "Teilnehmerliste") { throw "Kein Fenster erschienen" }
+          Start-Sleep 5
+          $p.Refresh()
+          if ($p.HasExited -or -not $p.Responding) { throw "Programm reagiert nicht" }
+          "Fenster nach $($i + 1) s erschienen, Programm reagiert."
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $r = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $b = [Drawing.Bitmap]::new($r.Width, $r.Height)
+          [Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size)
+          $b.Save("$PWD\fenster.png")
+          Stop-Process $p
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fenster
+          path: fenster.png
